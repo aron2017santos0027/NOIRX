@@ -19,7 +19,7 @@ export default async function AccountPage() {
   const [{ data: profile }, { data: ageVerification }] = await Promise.all([
     supabase
       .from("profiles")
-      .select("display_name, plan, premium_until")
+      .select("display_name, plan, premium_until, is_admin")
       .eq("id", user.id)
       .maybeSingle(),
     supabase
@@ -71,6 +71,12 @@ export default async function AccountPage() {
 
         <div style={{ marginTop: 22, padding: 16, border: "1px solid #49402f", borderRadius: 12, color: "#d6a85f", lineHeight: 1.6 }}>
           Cadastro concluído. O catálogo permanece bloqueado até a etapa independente de verificação de idade ser configurada e aprovada.
+        </div>
+        <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 22 }}>
+          <a href="/catalogo" style={{ padding: "12px 20px", borderRadius: 999, background: "#d6a85f", color: "#09090b", fontWeight: 700, fontSize: 14 }}>Ver catálogo</a>
+          {profile?.is_admin && (
+            <a href="/admin" style={{ padding: "12px 20px", borderRadius: 999, border: "1px solid #d6a85f", color: "#d6a85f", fontWeight: 700, fontSize: 14 }}>Admin: enviar vídeo</a>
+          )}
         </div>
         <form action={async () => {
           "use server";
