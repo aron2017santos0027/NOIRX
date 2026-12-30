@@ -7,8 +7,9 @@ export async function GET() {
     const { data, error } = await supabase.rpc("noirx_connection_check");
 
     if (error) {
+      // Do not expose internal error details on a public endpoint.
       return NextResponse.json(
-        { connected: false, message: "Supabase respondeu, mas a verificação falhou.", error: error.message },
+        { connected: false, message: "A verificação de conexão falhou." },
         { status: 503 }
       );
     }
@@ -16,7 +17,7 @@ export async function GET() {
     return NextResponse.json({ connected: true, project: data?.project ?? "NOIRX" });
   } catch {
     return NextResponse.json(
-      { connected: false, message: "Configure as variáveis do Supabase para testar a conexão." },
+      { connected: false, message: "A verificação de conexão falhou." },
       { status: 503 }
     );
   }
