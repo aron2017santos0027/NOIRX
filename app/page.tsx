@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function HomePage() {
   return (
     <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: "32px 20px" }}>
@@ -10,9 +12,12 @@ export default function HomePage() {
           Plataforma em desenvolvimento. Acesso exclusivo para adultos, com conteúdo permitido,
           consentido e produzido com personagens fictícios claramente adultos.
         </p>
-        <span style={{ display: "inline-block", border: "1px solid #45454d", borderRadius: 999, padding: "10px 16px", color: "#d6a85f", fontSize: 13 }}>
-          ACESSO 18+ · EM BREVE
-        </span>
+        <Link href="/entrar" style={{ display: "inline-block", border: "1px solid #d6a85f", borderRadius: 999, padding: "13px 22px", color: "#d6a85f", fontSize: 14, fontWeight: 600 }}>
+          ENTRAR OU CRIAR CONTA
+        </Link>
+        <p style={{ color: "#71717a", fontSize: 12, marginTop: 18 }}>
+          O acesso ao catálogo dependerá de verificação de idade.
+        </p>
       </section>
     </main>
   );
